@@ -37,6 +37,24 @@ a {
   color: inherit;
 }
 
+/* ── Link hover & focus ── */
+a:is(:hover, :focus-visible)
+  :is(.project-name, .creative-desc, .social-handle),
+:is(.hero-link, .footer-archive):is(:hover, :focus-visible) {
+  text-decoration: underline 1px var(--amber-text);
+  text-underline-offset: 0.25em;
+}
+
+a:is(:hover, :focus-visible) :is(.project-desc, .social-platform, .arrow),
+:is(.hero-link--muted, .footer-archive):is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--amber-text);
+  outline-offset: 4px;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -169,12 +187,8 @@ header {
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink);
-  transition: opacity 0.15s;
 }
 
-.hero-link:hover {
-  opacity: 0.6;
-}
 .hero-link--muted {
   color: var(--ink-muted);
 }
@@ -218,14 +232,10 @@ section:last-of-type {
   gap: 1rem;
   padding: 1.25rem 0;
   border-top: 1px solid var(--rule);
-  transition: opacity 0.15s;
 }
 
 .project-row:first-child {
   border-top: none;
-}
-.project-row:hover {
-  opacity: 0.7;
 }
 
 .project-left {
@@ -243,7 +253,7 @@ section:last-of-type {
   background: var(--amber-light);
   padding: 0.2rem 0.6rem;
   border-radius: 2px;
-  min-width: 5rem;
+  min-width: 6.25rem;
   text-align: center;
   flex-shrink: 0;
 }
@@ -289,11 +299,6 @@ section:last-of-type {
   background: var(--ground);
   padding: 2rem;
   display: block;
-  transition: opacity 0.15s;
-}
-
-.creative-card:hover {
-  opacity: 0.7;
 }
 
 .creative-label {
@@ -330,11 +335,6 @@ section:last-of-type {
 
 .social-item {
   display: block;
-  transition: opacity 0.15s;
-}
-
-.social-item:hover {
-  opacity: 0.6;
 }
 
 .social-platform {
@@ -376,9 +376,4 @@ footer {
   font-size: 0.8125rem;
   color: var(--ink-muted);
   letter-spacing: 0.03em;
-  transition: opacity 0.15s;
-}
-
-.footer-archive:hover {
-  opacity: 0.6;
 }
